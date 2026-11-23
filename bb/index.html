@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b2a4a">
+<meta name="copyright" content="© 2026 Hug Your Head Foundation, INC. All rights reserved.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="Bank Buddy is a practice banking app from Hug Your Head Foundation.">
 <link rel="manifest" href="/bb/manifest.webmanifest">
@@ -179,6 +180,7 @@ a{color:inherit}
 .hdr.hasm .nav .t{visibility:hidden}
 .up button svg.chk{width:100%;height:auto;display:block;border-radius:6px}
 .up button{cursor:pointer;font-family:inherit}
+.copyr{text-align:center;font-size:12px;line-height:1.4;color:var(--mute);padding:14px 16px 22px}
 .coach.nudge{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .ring{position:absolute;z-index:41;border:3px solid #ffbf47;border-radius:14px;box-shadow:0 0 0 9999px rgba(11,42,74,.68);pointer-events:none}
@@ -939,6 +941,7 @@ function sect(t,r,tour){return '<div class="sect"'+(tour?' data-tour="'+tour+'"'
 function fieldSel(label,id,bind,opts,sel,subtxt,tour){
   return '<div class="fld"'+(tour?' data-tour="'+tour+'"':'')+'><div class="fm"><label class="lab" for="'+id+'">'+label+'</label><select id="'+id+'" data-sel="'+bind+'">'+opts+'</select><div class="sub">'+subtxt+'</div></div><span class="dd">'+ico(P.down,22)+'</span></div>';
 }
+function copyr(){return '<div class="copyr">&copy; 2026 Hug Your Head Foundation, INC.<br>All rights reserved.</div>'}
 function vSignin(){
   return '<div class="scroll"><div class="login-top">'+tipsBtn()+LOGO+'<div style="font-size:28px;font-weight:800;letter-spacing:-.3px">Bank Buddy</div><div style="font-size:16px;color:#b9cbe0;font-weight:500">Sign in to your accounts</div></div>'+
   '<form id="loginform" class="login-card" novalidate>'+
@@ -950,7 +953,7 @@ function vSignin(){
   '<button class="btn" type="submit" data-tour="signinbtn">Sign in</button>'+
   '<button type="button" data-tour="faceid" data-a="face" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:none;background:none;color:var(--acc);font-weight:700;font-size:17px">'+ico(P.face,26)+'Sign in with Face ID</button></form>'+
   '<div style="display:flex;justify-content:space-around;padding:18px 16px 0"><button class="linkbtn" style="font-size:15px" data-a="soon" data-m="Opening an account is not part of this practice app.">Open an account</button><button class="linkbtn" style="font-size:15px" data-a="soon" data-m="The ATM locator is not part of this practice app.">Find an ATM</button><button class="linkbtn" style="font-size:15px" data-a="soon" data-m="Contact options are not part of this practice app.">Contact us</button></div>'+
-  '<div style="padding:22px 28px calc(env(safe-area-inset-bottom) + 24px);text-align:center;font-size:13px;color:var(--mute);line-height:1.45"><div style="display:flex;justify-content:center;align-items:center;gap:6px;font-weight:600;margin-bottom:4px">'+ico(P.lock,16)+'Secure sign in</div>Bank Buddy is a practice app from Hug Your Head Foundation. Type anything to practice signing in. No real money moves.</div></div>';
+  '<div style="padding:22px 28px calc(env(safe-area-inset-bottom) + 24px);text-align:center;font-size:13px;color:var(--mute);line-height:1.45"><div style="display:flex;justify-content:center;align-items:center;gap:6px;font-weight:600;margin-bottom:4px">'+ico(P.lock,16)+'Secure sign in</div>Bank Buddy is a practice app from Hug Your Head Foundation. Type anything to practice signing in. No real money moves.</div>'+copyr()+'</div>';
 }
 function qa(icon,label,a,x,tour){return '<button data-a="'+a+'" '+(x||'')+(tour?' data-tour="'+tour+'"':'')+'><span class="c">'+ico(P[icon],26)+'</span>'+label+'</button>'}
 function vAccounts(){
@@ -963,7 +966,7 @@ function vAccounts(){
   '<button data-tour="bell" data-a="bell" aria-label="Notifications'+(S.alerts?', '+S.alerts+' new':'')+'" style="position:relative;width:48px;height:48px;border-radius:24px;border:none;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center">'+ico(P.bell,26)+(S.alerts?'<span class="badge">'+S.alerts+'</span>':'')+'</button></header>'+
   '<div class="scroll">'+missionsCard()+'<div class="qa" data-tour="qa-row" style="margin-top:12px">'+qa('transfer','Transfer','newtransfer','','qa-transfer')+qa('bills','Pay bills','bills','','qa-bills')+qa('deposit','Deposit','tab','data-t="deposit"','qa-deposit')+qa('person','Send money','sendpick','','qa-send')+'</div>'+
   sect('Deposit accounts',fmt(total),'total')+dep.map(ar).join('')+sect('Credit cards')+ar(A('cc'))+
-  '<button class="promo" data-tour="scamcard" data-a="scamopen"><span style="flex:1"><span style="display:block;font-size:16px;font-weight:700">Scam Watch</span><span style="display:block;font-size:14px;color:var(--mute);margin-top:2px">Learn how to spot tricks that try to steal your money.</span></span><span style="color:var(--acc);font-weight:700;font-size:15px">Open</span></button>'+'<button class="promo" style="margin-top:0" data-a="chhub"><span style="flex:1"><span style="display:block;font-size:16px;font-weight:700">Bonus missions</span><span style="display:block;font-size:14px;color:var(--mute);margin-top:2px">Try real-life stories on your own for extra stars.</span></span><span style="color:var(--acc);font-weight:700;font-size:15px">Open</span></button></div>'+tabbar('accounts');
+  '<button class="promo" data-tour="scamcard" data-a="scamopen"><span style="flex:1"><span style="display:block;font-size:16px;font-weight:700">Scam Watch</span><span style="display:block;font-size:14px;color:var(--mute);margin-top:2px">Learn how to spot tricks that try to steal your money.</span></span><span style="color:var(--acc);font-weight:700;font-size:15px">Open</span></button>'+'<button class="promo" style="margin-top:0" data-a="chhub"><span style="flex:1"><span style="display:block;font-size:16px;font-weight:700">Bonus missions</span><span style="display:block;font-size:14px;color:var(--mute);margin-top:2px">Try real-life stories on your own for extra stars.</span></span><span style="color:var(--acc);font-weight:700;font-size:15px">Open</span></button>'+copyr()+'</div>'+tabbar('accounts');
 }
 function vPay(){
   var recent=S.txs.filter(function(t){return !t.p&&(t.c==='Transfer'||t.c==='Bills'||t.c==='Payment'||/^Sent/.test(t.n))&&t.amt<0}).sort(function(x,y){return new Date(y.d)-new Date(x.d)}).slice(0,4);
@@ -1079,7 +1082,7 @@ function vMore(){
   sect('Support')+chevRow('shield','Security center','Tips to keep your money safe','data-tour="m-help" data-a="sheet" data-s="security"')+chevRow('help','Help and contact','Chat, call, or find a branch','data-a="soon" data-m="Help is not part of this practice app."')+
   sect('Practice')+chevRow('star','Missions','See your level and your missions','data-a="missions"')+chevRow('star','Bonus missions','Real-life stories for extra stars','data-a="chhub"')+chevRow('check','My progress','Your score and results','data-a="progress"')+chevRow('help','Show all tips again','Replay the tips on every screen','data-a="replayall"')+
   '<div style="height:16px"></div><button class="row" data-tour="m-signout" data-a="signout"><span class="chev" style="color:var(--acc)">'+ico(P.out,22)+'</span><span class="n" style="color:var(--acc);font-weight:700">Sign out</span></button>'+
-  '<div style="padding:16px 16px 4px"><button class="btn s sm" data-a="reset">Reset the money</button></div><div style="padding:6px 16px 4px"><button class="btn s sm" data-a="startover">Start over (new student)</button></div><div class="note" style="text-align:center">Bank Buddy practice app. Pretend money only.</div></div>'+tabbar('more');
+  '<div style="padding:16px 16px 4px"><button class="btn s sm" data-a="reset">Reset the money</button></div><div style="padding:6px 16px 4px"><button class="btn s sm" data-a="startover">Start over (new student)</button></div><div class="note" style="text-align:center">Bank Buddy practice app. Pretend money only.</div>'+copyr()+'</div>'+tabbar('more');
 }
 function render(resetScroll){
   maybeStartTour();
