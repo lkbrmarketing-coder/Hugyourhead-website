@@ -649,19 +649,46 @@ function showCap(t){
   if(a){if(!c){c=document.createElement('div');c.id='cap';c.className='cap';c.setAttribute('role','status');c.setAttribute('aria-live','polite');a.appendChild(c)}c.innerHTML=capHtml(UI.cap)}
   clearTimeout(_ct);_ct=setTimeout(hideCap,Math.max(4000,UI.cap.split(' ').length*450+2500));
 }
+var _sp={ok:false,t:null};
+function unlockSpeech(){
+  try{
+    if(_sp.ok||!('speechSynthesis' in window))return;
+    _sp.ok=true;
+    var ss=window.speechSynthesis;ss.resume();
+    var u=new SpeechSynthesisUtterance(' ');u.volume=0;ss.speak(u);
+  }catch(e){}
+}
+['touchstart','pointerdown','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlockSpeech,{capture:true,passive:true})});
 function speak(text,quiet){
   showCap(text);
   try{
-    if(!('speechSynthesis' in window)){if(!quiet)toast('Reading out loud is not available on this phone.');return}
-    var ss=window.speechSynthesis; ss.cancel();
+    if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){if(!quiet)toast('Reading out loud is not available on this phone.');return}
+    var ss=window.speechSynthesis;
     if(!VOICE)VOICE=pickVoice();
     var parts=String(text).replace(/\s+/g,' ').match(/[^.!?]+[.!?]*/g)||[String(text)];
-    parts.forEach(function(t){
-      t=t.trim(); if(!t)return;
-      var u=new SpeechSynthesisUtterance(t);
-      if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang='en-US';
-      u.rate=0.9;u.pitch=1;ss.speak(u);
-    });
+    parts=parts.map(function(t){return t.trim()}).filter(Boolean);
+    var started=false,failed=false;
+    clearTimeout(_sp.t);
+    function run(){
+      try{ss.resume()}catch(e){}
+      var useV=VOICE&&(VOICE.localService||navigator.onLine!==false);
+      parts.forEach(function(t,idx){
+        var u=new SpeechSynthesisUtterance(t);
+        if(useV&&!failed){u.voice=VOICE;u.lang=VOICE.lang}else u.lang='en-US';
+        u.rate=0.9;u.pitch=1;u.volume=1;
+        u.onstart=function(){started=true;clearTimeout(_sp.t)};
+        u.onerror=function(ev){
+          var er=ev&&ev.error;
+          if(er==='canceled'||er==='interrupted')return;
+          if(!failed){failed=true;VOICE=null;try{ss.cancel()}catch(e){}setTimeout(run,60)}
+        };
+        ss.speak(u);
+      });
+      try{ss.resume()}catch(e){}
+    }
+    var busy=ss.speaking||ss.pending;
+    if(busy){ss.cancel();setTimeout(run,120)}else run();
+    if(!quiet){_sp.t=setTimeout(function(){if(!started)toast('No sound? Turn your phone volume up and turn off silent mode. You can still read the words on screen.')},3500)}
   }catch(e){if(!quiet)toast('Reading out loud is not available on this phone.')}
 }
 function barKey(){return UI.tour?('t:'+UI.tour.key+':'+UI.tour.i):UI.chal?('c:'+UI.chal.id):('m:'+UI.mission)}
