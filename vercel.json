@@ -1,1 +1,16 @@
-{"cleanUrls": true, "trailingSlash": false, "redirects": [{"source": "/bank-buddy", "destination": "/bb", "permanent": false}]}
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/bank-buddy",
+      "destination": "/bb",
+      "permanent": false
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/about",
+      "permanent": true
+    }
+  ]
+}

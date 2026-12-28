@@ -2,6 +2,18 @@
 
 ---
 
+## December 28, 2026: SEO update
+- Added sitemap.xml, robots.txt, official page addresses, organization data for Google and share previews
+- Internal links now use the clean addresses (/about instead of about.html), so preview the site through Vercel or a local server, not by double-clicking a file
+- Rewrote page titles, descriptions and main headings to say what each page is about
+- Added pages: donate, brain-injury-resources-arizona, what-is-a-tbi-support-group, how-to-support-someone-with-a-brain-injury, college-after-brain-injury, helmet-safety-talks, privacy and 404
+- Donate Now buttons go to the new Donate page (same six Stripe links); the donation card on Get Involved is unchanged
+- Replaced unsourced TBI statistics with CDC figures and linked the source
+- Compressed images into the images folder (WebP). Original photos are kept
+- Linked Financial Literacy for Life from the homepage card and footer. The main menu is unchanged
+- Old blog tag addresses (/tag/...) redirect to About
+- Fixed cramped side-by-side cards on phones on TBI Info and Speaking
+
 ## November 7, 2026
 - Added educational-purposes-only disclaimers to the Financial Literacy page (hero line and full disclaimer above the footer) and a short disclaimer on the sign-up page
 - Updated the copyright year to 2026 on every page and made it update automatically
