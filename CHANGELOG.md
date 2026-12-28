@@ -13,6 +13,9 @@
 - Linked Financial Literacy for Life from the homepage card and footer. The main menu is unchanged
 - Old blog tag addresses (/tag/...) redirect to About
 - Fixed cramped side-by-side cards on phones on TBI Info and Speaking
+- Corrected program claims on every page: Financial Literacy for Life and speaking are shown as running now. Support groups, mentoring, wellness classes, education workshops and research support are shown as planned
+- Removed "12 Support Groups", "300+ Families Supported" and the research donation and partnership claims. "500+" now says where it comes from
+- Financial Literacy pages now say workshops are running instead of starting in late 2026
 
 ## November 7, 2026
 - Added educational-purposes-only disclaimers to the Financial Literacy page (hero line and full disclaimer above the footer) and a short disclaimer on the sign-up page

@@ -386,6 +386,7 @@ p  { font-size: 1rem; }
   gap: 16px;
   text-align: center;
 }
+.impact-bar__grid--3 { grid-template-columns: repeat(3, 1fr); }
 .impact-stat__number {
   font-family: var(--font-heading);
   font-size: 2.4rem;
@@ -1128,3 +1129,7 @@ img.hero__bg { width: 100%; height: 100%; object-fit: cover; }
 .guide-card span { color: #4b5563; font-size: .93rem; }
 @media (max-width: 700px) { .guide-grid { grid-template-columns: 1fr; } }
 @media (scripting: none) { .fade-in { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+  .impact-bar__grid--3 { grid-template-columns: 1fr; gap: 24px; }
+}
